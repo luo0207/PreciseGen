@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/page.css?v=hero2">
+  <script defer src="assets/page.js"></script>
+</head>
+<body>
+  <!-- 填入对应内容后移除 hidden。 -->
+  <div class="content-card">
+    <section class="hero-section">
+      <img src="assets/PreciseGen.png" class="hero-logo" alt="PreciseGen" width="2172" height="724">
+      <h1 class="hero-subtitle">Enabling Precise Image Generation and Editing in Unified Multimodal Models</h1>
+      <div class="authors-section">
+        <div class="authors">
+          <div class="author-row">
+            <span class="author-block"><a href="https://luo0207.github.io/yawenluo/" target="_blank" rel="noopener noreferrer">Yawen Luo</a><sup>1</sup></span>
+            <span class="author-block"><a href="https://www.nxzhao.com/" target="_blank" rel="noopener noreferrer">Nanxuan Zhao</a><sup>2,†</sup></span>
+            <span class="author-block"><a href="https://chenziwe.com/" target="_blank" rel="noopener noreferrer">Ziwen Chen</a><sup>2</sup></span>
+            <span class="author-block"><a href="https://difanliu.github.io/" target="_blank" rel="noopener noreferrer">Difan Liu</a><sup>2</sup></span>
+          </div>
+          <div class="author-row">
+            <span class="author-block"><a href="https://htzheng.github.io/" target="_blank" rel="noopener noreferrer">Haitian Zheng</a><sup>2</sup></span>
+            <span class="author-block"><a href="https://krsingh.cs.ucdavis.edu/" target="_blank" rel="noopener noreferrer">Krishna Kumar Singh</a><sup>2</sup></span>
+            <span class="author-block"><a href="https://twizwei.github.io/" target="_blank" rel="noopener noreferrer">Yiran Xu</a><sup>2,†</sup></span>
+            <span class="author-block"><a href="https://tianfan.info/" target="_blank" rel="noopener noreferrer">Tianfan Xue</a><sup>1,3,✉</sup></span>
+          </div>
+        </div>
+        <div class="author-affiliation">
+          <span><sup>1</sup>MMLab, CUHK</span>
+          <span><sup>2</sup>Adobe Research</span>
+          <span><sup>3</sup>CPII under InnoHK</span>
+          <span><sup>†</sup>Co-advisors</span>
+          <span><sup>✉</sup>Corresponding author</span>
+        </div>
+      </div>
+      <div class="section-nav" hidden></div>
+      <div class="publication-links" role="group" aria-label="Project resources">
+        <button class="button external-link" type="button" disabled><span class="icon" aria-hidden="true"><i class="ai ai-arxiv"></i></span>arXiv</button>
+        <button class="button external-link" type="button" disabled><span class="icon" aria-hidden="true"><i class="fab fa-github"></i></span>Code</button>
+        <button class="button external-link" type="button" disabled><span class="icon" aria-hidden="true">🤗</span>Models</button>
+        <button class="button external-link" type="button" disabled><span class="icon" aria-hidden="true">🤗</span>Dataset</button>
+        <button class="button external-link" type="button" disabled><span class="icon" aria-hidden="true"><i class="fas fa-quote-right"></i></span>BibTeX</button>
+      </div>
+      <div class="conference-badge" hidden></div>
+      <div class="tldr-wrapper">
+        <p class="abstract-text"><strong>TL;DR:</strong> PreciseGen enables precise image generation and editing by leveraging the intrinsic grounding and reasoning capabilities of unified multimodal models, without introducing additional learnable parameters.</p>
+      </div>
+      <div class="demo-video-section">
+        <video controls playsinline preload="metadata" width="1920" height="1080"
+               poster="assets/demo-cover.png?v=99a" aria-label="PreciseGen demo">
+          <source src="assets/demo.mp4?v=99a" type="video/mp4">
+          <a href="assets/demo.mp4?v=99a">Download the PreciseGen demo</a>
+        </video>
+      </div>
+    </section>
+  </div>
+
+  <nav class="content-card nav-card" aria-label="Sections">
+    <div class="global-nav">
+      <a class="global-nav-item" href="#generation">Image Generation and Editing</a>
+      <a class="global-nav-item" href="#comparison">Comparison</a>
+      <a class="global-nav-item" href="#ablation">Ablation Study</a>
+      <a class="global-nav-item" href="#abstract">Abstract</a>
+      <a class="global-nav-item" href="#method">Method</a>
+      <a class="global-nav-item" href="#bibtex">BibTeX</a>
+    </div>
+  </nav>
+
+  <div class="content-card">
+    <section class="section" id="generation">
+      <h2 class="section-title">Image Generation and Editing</h2>
+      <div class="video-grid two-col"></div>
+    </section>
+  </div>
+
+  <div class="content-card">
+    <section class="section" id="comparison">
+      <h2 class="section-title">Comparison</h2>
+      <div class="video-grid two-col"></div>
+    </section>
+  </div>
+
+  <div class="content-card">
+    <section class="section" id="ablation">
+      <h2 class="section-title">Ablation Study</h2>
+      <div class="video-grid two-col"></div>
+    </section>
+  </div>
+
+  <div class="content-card">
+    <section class="section" id="abstract">
+      <div class="abstract-section">
+        <h2 class="abstract-title">Abstract</h2>
+        <p class="abstract-text"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="content-card">
+    <section class="section" id="method">
+      <div class="abstract-section">
+        <h2 class="abstract-title">Method</h2>
+        <p class="abstract-text"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="content-card" id="bibtex">
+    <h2 class="section-title">BibTeX</h2>
+    <div class="citation-container" hidden>
+      <button class="copy-btn" id="copyCitationBtn" aria-label="Copy citation"><i class="far fa-copy"></i></button>
+      <pre><code id="bibtexCode"></code></pre>
+    </div>
+  </div>
+</body>
+</html>
