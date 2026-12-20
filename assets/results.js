@@ -18,10 +18,13 @@
     img.loading = 'lazy';
     img.src = file(image);
     frame.replaceChildren(img);
-    for (const [left, top, width, height, label] of boxes) {
+    const colors = ['#39efd5', '#ffad42', '#c0a2ff', '#57c5ff', '#ff7699', '#b4ed55'];
+    const labels = [...new Set(boxes.map(box => box[4]))];
+    for (const [i, [left, top, width, height, label]] of boxes.entries()) {
       const box = document.createElement('span');
       box.className = 'region';
       box.style.cssText = 'left:' + left + '%;top:' + top + '%;width:' + width + '%;height:' + height + '%';
+      box.style.borderColor = colors[(labels.length === 1 ? i : labels.indexOf(label)) % colors.length];
       if (label && boxes.length <= 6) {
         const tag = document.createElement('b');
         tag.textContent = label;
@@ -39,7 +42,7 @@
     name.textContent = title;
     caption.append(name, original(image, 'Original size'));
     card.append(picture(image, alt, boxes), caption);
-    if (boxes.length > 6 && boxes.length <= 12) {
+    if (boxes.length > 6 && boxes.length <= 18 && new Set(boxes.map(box => box[4])).size <= 3) {
       const counts = new Map();
       for (const box of boxes) counts.set(box[4], (counts.get(box[4]) || 0) + 1);
       const legend = document.createElement('p');
@@ -63,18 +66,14 @@
       box.style.cssText = 'left:' + x + '%;top:' + y + '%;width:' + w + '%;height:' + h + '%';
       layer.append(box);
     };
-    // An intermediate resize box is also the starting point of the move.
-    const sameBox = (a, b) => a && b && a.every((n, i) => n === b[i]);
-    const intermediate = box => operations.some(([op, , dest]) => op === 'Resize' && sameBox(box, dest))
-      && operations.some(([op, start]) => op === 'Move' && sameBox(box, start));
     for (const [op, from, to] of operations) {
       if (!input) {
-        if (to && !intermediate(to)) rect(op, to, 'result');
+        if (to) rect(op, to, 'result');
         continue;
       }
-      if (from && !intermediate(from)) rect(op, from, 'source');
-      if (['Move', 'Resize', 'Add'].includes(op)) rect(op, to, 'target');
-      if (op === 'Move' || op === 'Delete') {
+      if (from) rect(op, from, 'source');
+      if (op.includes('Move') || op === 'Resize' || op === 'Add') rect(op, to, 'target');
+      if (op.includes('Move') || op === 'Delete') {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox','0 0 100 100');
         svg.setAttribute('preserveAspectRatio','none');
@@ -94,13 +93,15 @@
       }
     }
     if (input) for (const [op, from, to] of operations) {
-      const [x,y,w] = intermediate(from) ? to : from || to;
+      const [x,y,w] = from || to;
       const label = document.createElement('span');
       label.className = 'op-label';
       label.dataset.op = op;
       label.textContent = op;
-      label.style.left = 'clamp(2.1em,' + (x+w/2) + '%,calc(100% - 2.1em))';
-      label.style.top = y + '%';
+      if (op === 'Resize + Move') label.classList.add('combined');
+      const edge = op === 'Resize + Move' ? '4em' : '2.4em';
+      label.style.left = 'clamp(' + edge + ',' + (x+w/2) + '%,calc(100% - ' + edge + '))';
+      label.style.top = 'max(2em,' + y + '%)';
       layer.append(label);
     }
     frame.append(layer);
@@ -135,7 +136,18 @@
     const stage = select('.stage');
     const plan = select('.plan');
     const compare = select('.compare');
-    const group = item => editing ? item.category : item.title;
+    const group = item => item.category;
+    const picker = select('.case-index select');
+    const columns = [...root.querySelectorAll('[data-columns][aria-pressed]')];
+    function layout(count) {
+      stage.dataset.columns = count;
+      columns.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.columns === count));
+    }
+    if (editing) picker.onchange = () => { index = Number(picker.value); render(); };
+    else {
+      columns.forEach(btn => btn.onclick = () => layout(btn.dataset.columns));
+      layout(matchMedia('(max-width: 570px)').matches ? '1' : '2');
+    }
     let index = 0;
     let split = false;
     const groups = [...new Set(items.map(group))];
@@ -160,16 +172,23 @@
     function render() {
       const item = items[index];
       choices.forEach((btn, i) => btn.setAttribute('aria-pressed', groups[i] === group(item)));
-      plan.hidden = editing ? !item.operations.length : !item.plan.length;
+      plan.hidden = editing && !item.operations.length;
       if (plan.hidden) togglePlan(false);
       if (!editing) {
-        stage.classList.toggle('portrait', item.result[2] > item.result[1]);
-        stage.replaceChildren(figure(item.result, item.title, item.title, item.plan));
+        const visible = items.filter(example => group(example) === group(item));
+        stage.replaceChildren(...visible.map(example =>
+          figure(example.result, example.title, example.title, example.plan)));
         return;
       }
       const siblings = items.filter(other => group(other) === group(item));
-      const number = siblings.length > 1 ? (siblings.indexOf(item) + 1) + ' / ' + siblings.length + ' · ' : '';
-      select('.case-bar p').textContent = number + item.instruction;
+      picker.replaceChildren(...siblings.map((example, i) => {
+        const name = example.name.replaceAll('-', ' ').replace(/^./, c => c.toUpperCase());
+        return new Option((i + 1) + ' / ' + siblings.length + ' · ' + (example.title || name), items.indexOf(example));
+      }));
+      picker.value = index;
+      compare.hidden = Boolean(item.second);
+      if (item.second) split = false;
+      select('.case-bar p').textContent = item.instruction;
       stage.classList.toggle('split', split);
       compare.setAttribute('aria-pressed', split);
       compare.textContent = split ? 'View side by side' : 'Compare with slider';
@@ -179,14 +198,16 @@
         figure(item.result, 'PreciseGen', item.instruction, [])
       );
       const frames = stage.querySelectorAll('.picture');
-      annotate(frames[split ? 1 : 0], item.operations, true);
+      if (item.second) {
+        const references = document.createElement('div');
+        references.className = 'references';
+        references.append(figure(item.source, 'Input 1', 'Plush toy', []),
+          figure(item.second, 'Input 2', 'Paddle', []));
+        frames[0].closest('figure').replaceWith(references);
+      } else {
+        annotate(frames[split ? 1 : 0], item.operations, true);
+      }
       annotate(frames[split ? 0 : 1], item.operations, false);
-      const note = document.createElement('p');
-      note.className = 'plan-note';
-      note.textContent = (item.illustrative ? 'Illustrative annotations · ' : '') +
-        (item.operations.some(([op]) => ['Move', 'Resize', 'Add'].includes(op))
-          ? 'Input: solid boxes mark original regions, dashed boxes mark targets.' : 'Highlighted regions show the requested edits.');
-      stage.append(note);
     }
     if (editing) {
       compare.onclick = () => { split = !split; render(); };
