@@ -18,21 +18,48 @@
     img.loading = 'lazy';
     img.src = file(image);
     frame.replaceChildren(img);
+    drawBoxes(frame, boxes);
+    return frame;
+  }
+
+  function drawBoxes(frame, boxes) {
     const colors = ['#39efd5', '#ffad42', '#c0a2ff', '#57c5ff', '#ff7699', '#b4ed55'];
     const labels = [...new Set(boxes.map(box => box[4]))];
     for (const [i, [left, top, width, height, label]] of boxes.entries()) {
       const box = document.createElement('span');
       box.className = 'region';
       box.style.cssText = 'left:' + left + '%;top:' + top + '%;width:' + width + '%;height:' + height + '%';
-      box.style.borderColor = colors[(labels.length === 1 ? i : labels.indexOf(label)) % colors.length];
-      if (label && boxes.length <= 6) {
+      const colorIndex = (labels.length === 1 ? i : labels.indexOf(label)) % colors.length;
+      if (frame.classList.contains('layout')) {
+        box.style.color = ['#198777', '#bb7027', '#8260bc', '#2881b9', '#bd4961', '#709238'][colorIndex];
+        box.style.borderColor = 'currentColor';
+      } else box.style.borderColor = colors[colorIndex];
+      if (label && (boxes.length <= 6 || (frame.classList.contains('layout') && labels.length > 1 && height >= 7 && width >= 10))) {
         const tag = document.createElement('b');
         tag.textContent = label;
         box.append(tag);
       }
       frame.append(box);
     }
-    return frame;
+  }
+
+  function generationPair(item) {
+    const caption = document.createElement('p');
+    caption.className = 'generation-caption';
+    caption.textContent = item.caption;
+    const layout = document.createElement('figure');
+    const frame = document.createElement('div');
+    frame.className = 'picture layout';
+    frame.style.aspectRatio = item.result[1] + ' / ' + item.result[2];
+    frame.setAttribute('role', 'img');
+    frame.setAttribute('aria-label', item.title + ' layout');
+    drawBoxes(frame, item.plan);
+    const label = document.createElement('figcaption');
+    const title = document.createElement('strong');
+    title.textContent = 'Layout';
+    label.append(title);
+    layout.append(frame, label);
+    return [layout, figure(item.result, 'PreciseGen', item.caption, item.plan), caption];
   }
 
   function figure(image, title, alt, boxes) {
@@ -137,14 +164,12 @@
     const plan = select('.plan');
     const compare = select('.compare');
     const group = item => item.category;
-    const picker = select('.case-index select');
     const columns = [...root.querySelectorAll('[data-columns][aria-pressed]')];
     function layout(count) {
       stage.dataset.columns = count;
       columns.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.columns === count));
     }
-    if (editing) picker.onchange = () => { index = Number(picker.value); render(); };
-    else {
+    if (!editing) {
       columns.forEach(btn => btn.onclick = () => layout(btn.dataset.columns));
       layout(matchMedia('(max-width: 570px)').matches ? '1' : '2');
     }
@@ -176,19 +201,14 @@
       if (plan.hidden) togglePlan(false);
       if (!editing) {
         const visible = items.filter(example => group(example) === group(item));
-        stage.replaceChildren(...visible.map(example =>
-          figure(example.result, example.title, example.title, example.plan)));
+        stage.replaceChildren(...visible.flatMap(generationPair));
         return;
       }
       const siblings = items.filter(other => group(other) === group(item));
-      picker.replaceChildren(...siblings.map((example, i) => {
-        const name = example.name.replaceAll('-', ' ').replace(/^./, c => c.toUpperCase());
-        return new Option((i + 1) + ' / ' + siblings.length + ' · ' + (example.title || name), items.indexOf(example));
-      }));
-      picker.value = index;
+      const number = siblings.length > 1 ? (siblings.indexOf(item) + 1) + ' / ' + siblings.length + ' · ' : '';
       compare.hidden = Boolean(item.second);
       if (item.second) split = false;
-      select('.case-bar p').textContent = item.instruction;
+      select('.case-bar p').textContent = number + item.instruction;
       stage.classList.toggle('split', split);
       compare.setAttribute('aria-pressed', split);
       compare.textContent = split ? 'View side by side' : 'Compare with slider';
