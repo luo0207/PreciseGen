@@ -8,11 +8,9 @@
   const patterns = ['InstanceDiffusion', 'EliGen', 'MIGC', 'ConsistCompose', 'MetaPoint', 'SenseNova-U1'];
   const grounded = patterns.slice(1);
   const scenes = ['Janus-Pro-7B', 'OmniGen2', 'Qwen-Image', 'BAGEL', 'Hunyuan-Image', 'SenseNova-U1'];
-  const ablation = ['w/o Boundary-Aligned RoPE'];
   const rows = {
     editing: [
-      ['postcard', edits], ['spices', edits], ['plush', ['OmniGen2', ...edits.slice(0, 4)]],
-      ['wallet', ablation], ['postcard', ablation]
+      ['postcard', edits], ['spices', edits], ['plush', ['OmniGen2', ...edits.slice(0, 4)]]
     ],
     generation: [
       ['breakfast', grounded], ['grill', grounded],
@@ -49,7 +47,10 @@
       overlay.style.width = Math.min(1, scale) * 100 + '%';
       overlay.style.height = Math.min(1, 1 / scale) * 100 + '%';
     };
-    link.append(image, overlay);
+    const viewport = document.createElement('span');
+    viewport.className = 'detail-view';
+    viewport.append(image, overlay);
+    link.append(viewport);
     const caption = document.createElement('figcaption');
     caption.textContent = label;
     card.append(link, caption);
@@ -65,16 +66,9 @@
     stage.style.setProperty('--ratio', item.result[1] + ' / ' + item.result[2]);
     const slot = document.createElement('div');
     slot.setAttribute('aria-live', 'polite');
-    const result = methods === ablation && name === 'postcard'
-      ? 'assets/comparison/postcard-with.png' : 'assets/examples/' + item.result[0];
+    const result = 'assets/examples/' + item.result[0];
     stage.replaceChildren(slot, panel(item, 'PreciseGen', result));
     stage.prepend(item.source ? panel(item, 'Input', 'assets/examples/' + item.source[0]) : planViews.layoutFigure(item));
-    models.hidden = methods === ablation;
-    if (methods === ablation) {
-      models.replaceChildren();
-      slot.append(panel(item, ablation[0], 'assets/comparison/' + name + '-without.png'));
-      return;
-    }
     function choose(method) {
       selected = method;
       for (const button of models.children) button.setAttribute('aria-pressed', button.textContent === method);
@@ -103,4 +97,33 @@
   root.querySelector('.prev').onclick = () => step(-1);
   root.querySelector('.next').onclick = () => step(1);
   render();
+
+  const study = document.querySelector('#ablation');
+  const grid = study.querySelector('.stage');
+  const zoom = study.querySelector('.zoom');
+  const samples = ['postcard', 'wallet'];
+  let current = 0;
+  planViews.bindPlanSwitch(study.querySelector('.plan'), grid);
+  function showStudy(delta) {
+    current = (current + delta + samples.length) % samples.length;
+    const name = samples[current];
+    const item = preciseExamples.editing.find(example => example.name === name);
+    const result = name === 'postcard' ? 'assets/comparison/postcard-with.png' : 'assets/examples/' + item.result[0];
+    study.querySelector('.case-bar p').textContent = (current + 1) + ' / ' + samples.length + ' · ' + item.instruction;
+    grid.style.setProperty('--ratio', item.result[1] + ' / ' + item.result[2]);
+    grid.style.setProperty('--focus', name === 'postcard' ? '97% 46%' : '97% 50%');
+    grid.replaceChildren(
+      panel(item, 'Input', 'assets/examples/' + item.source[0]),
+      panel(item, 'w/o Boundary-Aligned RoPE', 'assets/comparison/' + name + '-without.png'),
+      panel(item, 'w/ Boundary-Aligned RoPE', result)
+    );
+  }
+  zoom.onclick = () => {
+    const active = grid.classList.toggle('zoomed');
+    zoom.setAttribute('aria-pressed', active);
+    zoom.textContent = active ? 'Zoom out' : 'Zoom in';
+  };
+  study.querySelector('.prev').onclick = () => showStudy(-1);
+  study.querySelector('.next').onclick = () => showStudy(1);
+  showStudy(0);
 })();

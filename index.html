@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="assets/results.css?v=switch10">
   <script defer src="assets/cases.js?v=shifts1"></script>
   <script defer src="assets/results.js?v=switch10"></script>
-  <link rel="stylesheet" href="assets/comparison.css?v=switch10">
-  <script defer src="assets/comparison.js?v=switch10"></script>
+  <link rel="stylesheet" href="assets/comparison.css?v=study1">
+  <script defer src="assets/comparison.js?v=study1"></script>
   <script defer src="assets/page.js"></script>
 </head>
 <body>
@@ -138,26 +138,53 @@
   </div>
 
   <div class="content-card">
-    <section class="section" id="ablation">
-      <h2 class="section-title">Ablation Study</h2>
-      <div class="video-grid two-col"></div>
+    <section class="section gallery" id="ablation" aria-labelledby="ablation-title">
+      <h2 class="section-title" id="ablation-title">Ablation Study</h2>
+      <h3>Boundary-Aligned RoPE</h3>
+      <div class="case-bar">
+        <button class="prev" aria-label="Previous ablation">‹</button>
+        <p aria-live="polite"></p>
+        <button class="next" aria-label="Next ablation">›</button>
+      </div>
+      <div class="stage"></div>
+      <div class="tools">
+        <button class="zoom" aria-pressed="false">Zoom in</button>
+        <button class="plan" role="switch" aria-checked="false" aria-label="Show Plan">
+          Show Plan <span aria-hidden="true">OFF</span>
+        </button>
+      </div>
     </section>
   </div>
 
   <div class="content-card">
     <section class="section" id="abstract">
-      <div class="abstract-section">
-        <h2 class="abstract-title">Abstract</h2>
-        <p class="abstract-text"></p>
+      <h2 class="section-title">Abstract</h2>
+      <div class="paper-copy">
+        <p>Unified multimodal models can reason about where objects belong, yet often struggle to place or resize them precisely. Even when the understanding tower predicts accurate coordinates, the generation tower may produce an object of the wrong size or in the wrong location.</p>
+        <p>We introduce <strong>PreciseGen</strong>, a framework that turns the model’s own spatial reasoning into explicit guidance for image generation and editing. The understanding tower plans bounding boxes and captions for individual objects. Region-Aware Routing Attention connects each caption to the visual tokens in its region, while Boundary-Aligned RoPE encodes the exact box edges within boundary tokens. Neither mechanism requires additional learnable parameters.</p>
+        <p>We also introduce <strong>PreciseGen360K</strong>, a dataset of 360,000 generation and editing examples with object-level annotations. PreciseGen achieves <strong>82.48% mIoU</strong> on COCO-MIG and improves the base model’s IoU for positional manipulation on SpatialEdit-Bench from <strong>0.176 to 0.826</strong>.</p>
       </div>
     </section>
   </div>
 
   <div class="content-card">
     <section class="section" id="method">
-      <div class="abstract-section">
-        <h2 class="abstract-title">Method</h2>
-        <p class="abstract-text"></p>
+      <h2 class="section-title">Method</h2>
+      <div class="paper-copy">
+        <h3>Object-Level Visual Planning</h3>
+        <p>Consider the instruction “Center the cat and make its bandana yellow.” The understanding tower describes the cat before and after the edit and predicts a bounding box for each state. For generation, it plans a box and caption for each object. For local edits, it only needs to plan the objects that change.</p>
+      </div>
+      <a class="diagram" href="assets/planning.png" target="_blank" rel="noopener"><img loading="lazy" width="3020" height="736" src="assets/planning.png" alt="The model plans the cat’s source and target boxes and routes the teal and yellow bandana captions to different regions."></a>
+      <div class="paper-copy">
+        <h3>Region-Aware Routing Attention</h3>
+        <p>The generation tower uses the original instruction throughout the image. Each object caption is visible only to visual tokens in its box. In this example, the source caption describes the teal bandana at the cat’s original position, while the target caption describes the yellow bandana at the center.</p>
+        <div class="boundary-detail">
+          <a class="diagram" href="assets/boundary.png" target="_blank" rel="noopener"><img loading="lazy" width="1410" height="865" src="assets/boundary.png" alt="A boundary token’s rotary position shifts from its grid coordinate to the exact edge of the cat’s bounding box."></a>
+          <div>
+            <h3>Boundary-Aligned RoPE</h3>
+            <p>A box edge can pass through a visual token. When that token attends to the object caption, PreciseGen shifts its rotary position index from the grid coordinate to the exact box edge. This lets the model distinguish boundaries that fall within the same token.</p>
+          </div>
+        </div>
       </div>
     </section>
   </div>
