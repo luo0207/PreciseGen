@@ -50,13 +50,69 @@
     return card;
   }
 
+  // Coordinates are percentages of the unmodified slide image.
+  // Each operation has a name, an initial box and a destination box.
+  function annotate(frame, operations, input) {
+    const layer = document.createElement('span');
+    layer.className = 'operations';
+    const rect = (op, bounds, style) => {
+      const [x, y, w, h] = bounds;
+      const box = document.createElement('span');
+      box.className = 'mark ' + style;
+      box.dataset.op = op;
+      box.style.cssText = 'left:' + x + '%;top:' + y + '%;width:' + w + '%;height:' + h + '%';
+      layer.append(box);
+    };
+    // An intermediate resize box is also the starting point of the move.
+    const sameBox = (a, b) => a && b && a.every((n, i) => n === b[i]);
+    const intermediate = box => operations.some(([op, , dest]) => op === 'Resize' && sameBox(box, dest))
+      && operations.some(([op, start]) => op === 'Move' && sameBox(box, start));
+    for (const [op, from, to] of operations) {
+      if (!input) {
+        if (to && !intermediate(to)) rect(op, to, 'result');
+        continue;
+      }
+      if (from && !intermediate(from)) rect(op, from, 'source');
+      if (['Move', 'Resize', 'Add'].includes(op)) rect(op, to, 'target');
+      if (op === 'Move' || op === 'Delete') {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox','0 0 100 100');
+        svg.setAttribute('preserveAspectRatio','none');
+        svg.dataset.op = op;
+        const [x,y,w,h] = from;
+        const line = document.createElementNS(svg.namespaceURI, 'path');
+        if (op === 'Delete') {
+          line.setAttribute('d', 'M'+(x+w*.2)+' '+(y+h*.23)+'l'+w*.6+' '+h*.54+'m0 -'+h*.54+'l-'+w*.6+' '+h*.54);
+        } else {
+          const ax=x+w/2, ay=y+h/2, bx=to[0]+to[2]/2, by=to[1]+to[3]/2;
+          const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+          line.setAttribute('d', 'M0 0H'+Math.hypot(bx-ax,by-ay)+'m-2 -2.4 2 2.4 -2 2.4');
+          line.setAttribute('transform','translate('+ax+' '+ay+') rotate('+angle+')');
+        }
+        svg.append(line);
+        layer.append(svg);
+      }
+    }
+    if (input) for (const [op, from, to] of operations) {
+      const [x,y,w] = intermediate(from) ? to : from || to;
+      const label = document.createElement('span');
+      label.className = 'op-label';
+      label.dataset.op = op;
+      label.textContent = op;
+      label.style.left = 'clamp(2.1em,' + (x+w/2) + '%,calc(100% - 2.1em))';
+      label.style.top = y + '%';
+      layer.append(label);
+    }
+    frame.append(layer);
+  }
+
   function slider(item) {
     const card = document.createElement('figure');
     const viewport = document.createElement('div');
     viewport.className = 'viewport';
-    const left = picture(item.source, 'Input', item.sourceBoxes, false);
+    const left = picture(item.source, 'Input', [], false);
     left.classList.add('before');
-    const right = picture(item.result, 'Edited result', item.resultBoxes, false);
+    const right = picture(item.result, 'Edited result', [], false);
     const divider = document.createElement('span');
     divider.className = 'divider';
     const range = document.createElement('input');
@@ -104,7 +160,7 @@
     function render() {
       const item = items[index];
       choices.forEach((btn, i) => btn.setAttribute('aria-pressed', groups[i] === group(item)));
-      plan.hidden = editing ? !(item.sourceBoxes.length || item.resultBoxes.length) : !item.plan.length;
+      plan.hidden = editing ? !item.operations.length : !item.plan.length;
       if (plan.hidden) togglePlan(false);
       if (!editing) {
         stage.classList.toggle('portrait', item.result[2] > item.result[1]);
@@ -119,9 +175,18 @@
       compare.textContent = split ? 'View side by side' : 'Compare with slider';
       if (split) stage.replaceChildren(slider(item));
       else stage.replaceChildren(
-        figure(item.source, 'Input', 'Input for ' + item.name, item.sourceBoxes),
-        figure(item.result, 'PreciseGen', item.instruction, item.resultBoxes)
+        figure(item.source, 'Input', 'Input for ' + item.name, []),
+        figure(item.result, 'PreciseGen', item.instruction, [])
       );
+      const frames = stage.querySelectorAll('.picture');
+      annotate(frames[split ? 1 : 0], item.operations, true);
+      annotate(frames[split ? 0 : 1], item.operations, false);
+      const note = document.createElement('p');
+      note.className = 'plan-note';
+      note.textContent = (item.illustrative ? 'Illustrative annotations · ' : '') +
+        (item.operations.some(([op]) => ['Move', 'Resize', 'Add'].includes(op))
+          ? 'Input: solid boxes mark original regions, dashed boxes mark targets.' : 'Highlighted regions show the requested edits.');
+      stage.append(note);
     }
     if (editing) {
       compare.onclick = () => { split = !split; render(); };

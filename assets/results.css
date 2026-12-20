@@ -61,3 +61,30 @@ a.picture { cursor: zoom-in; }
 }
 .legend { text-align: center; color: #235b54; font-size: .94rem; margin-top: .55rem; }
 .stage:not(.planned) .legend { display: none; }
+
+/* Editing plans stay separate from the original image files. */
+.stage:not(.planned) :is(.operations, .plan-note) { display: none; }
+.operations { position: absolute; inset: 0; pointer-events: none; container-type: inline-size; }
+[data-op="Move"] { --ink: #1263c1; --line: #49baff; }
+[data-op="Delete"] { --ink: #b9213c; --line: #ff5164; }
+[data-op="Resize"] { --ink: #7138b2; --line: #c295ff; }
+[data-op="Add"] { --ink: #006b52; --line: #29edab; }
+[data-op="Replace"], [data-op="Reorder"] { --ink: #975009; --line: #ffbe49; }
+.mark {
+    position: absolute;
+    border: 2px solid var(--line);
+    box-shadow: 0 0 0 1px #1116, inset 0 0 0 1px #1115;
+}
+.mark.target { border-style: dashed; box-shadow: none; filter: drop-shadow(0 1px 1px #0009); }
+.operations svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.operations path {
+    vector-effect: non-scaling-stroke; stroke-width: 3px; stroke: var(--line);
+    stroke-linecap: round; stroke-linejoin: round; fill: none; filter: drop-shadow(0 1px 1px #0009);
+}
+.op-label {
+    position: absolute; transform: translate(-50%, calc(-100% - 2px));
+    border-radius: 4px; padding: .22em .5em; background: var(--ink); color: white;
+    font: 700 clamp(10px, 2.7cqw, 15px)/1.2 Lato,sans-serif; box-shadow: 0 1px 4px #0003;
+}
+.plan-note { grid-column: 1 / -1; text-align: center; color: #655e58; font-size: .88rem; }
+.split .plan-note { margin-top: .75rem; }
