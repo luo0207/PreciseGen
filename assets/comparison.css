@@ -48,10 +48,10 @@
 .paper-copy h3 { margin-bottom: .4rem; line-height: 1.3; }
 .diagram { display: block; cursor: zoom-in; }
 .diagram img { width: 100%; height: auto; display: block; }
-#method > .diagram { margin: 1.4rem auto; max-width: 1120px; }
+#method .paper-copy > .diagram { margin-bottom: 1.4rem; }
+#method p + h3 { margin-top: 1.4rem; }
 .boundary-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; margin-top: 1.8rem; }
 @media (max-width: 760px) {
     .boundary-detail { grid-template-columns: 1fr; }
-    .boundary-detail .diagram { order: 1; }
     .paper-copy { font-size: 1rem; }
 }

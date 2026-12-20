@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/results.css?v=switch10">
   <script defer src="assets/cases.js?v=shifts1"></script>
   <script defer src="assets/results.js?v=switch10"></script>
-  <link rel="stylesheet" href="assets/comparison.css?v=study1">
+  <link rel="stylesheet" href="assets/comparison.css?v=method2">
   <script defer src="assets/comparison.js?v=study1"></script>
   <script defer src="assets/page.js"></script>
 </head>
@@ -169,11 +169,9 @@
     <section class="section" id="method">
       <h2 class="section-title">Method</h2>
       <div class="paper-copy">
+        <a class="diagram" href="assets/planning.png" target="_blank" rel="noopener"><img loading="lazy" width="3020" height="736" src="assets/planning.png" alt="The model plans the cat’s source and target boxes and routes the teal and yellow bandana captions to different regions."></a>
         <h3>Object-Level Visual Planning</h3>
         <p>Consider the instruction “Center the cat and make its bandana yellow.” The understanding tower describes the cat before and after the edit and predicts a bounding box for each state. For generation, it plans a box and caption for each object. For local edits, it only needs to plan the objects that change.</p>
-      </div>
-      <a class="diagram" href="assets/planning.png" target="_blank" rel="noopener"><img loading="lazy" width="3020" height="736" src="assets/planning.png" alt="The model plans the cat’s source and target boxes and routes the teal and yellow bandana captions to different regions."></a>
-      <div class="paper-copy">
         <h3>Region-Aware Routing Attention</h3>
         <p>The generation tower uses the original instruction throughout the image. Each object caption is visible only to visual tokens in its box. In this example, the source caption describes the teal bandana at the cat’s original position, while the target caption describes the yellow bandana at the center.</p>
         <div class="boundary-detail">
