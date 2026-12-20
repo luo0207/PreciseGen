@@ -198,7 +198,15 @@
       if (plan.hidden) togglePlan(false);
       const siblings = items.filter(other => group(other) === group(item));
       const number = siblings.length > 1 ? (siblings.indexOf(item) + 1) + ' / ' + siblings.length + ' · ' : '';
-      select('.case-bar p').textContent = number + (editing ? item.instruction : item.caption);
+      const caption = select('.case-bar p');
+      const text = editing ? item.instruction : item.caption;
+      const amount = editing && text.match(/\b(?:twice|1\.5 times|one-third|two-thirds|full width)\b/);
+      if (amount) {
+        const emphasis = document.createElement('strong');
+        emphasis.textContent = amount[0];
+        caption.replaceChildren(number + text.slice(0, amount.index), emphasis,
+          text.slice(amount.index + amount[0].length));
+      } else caption.textContent = number + text;
       if (!editing) {
         stage.replaceChildren(...generationPair(item));
         return;
