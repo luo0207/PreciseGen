@@ -161,15 +161,6 @@
     const plan = select('.plan');
     const compare = select('.compare');
     const group = item => item.category;
-    const columns = [...root.querySelectorAll('[data-columns][aria-pressed]')];
-    function layout(count) {
-      stage.dataset.columns = count;
-      columns.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.columns === count));
-    }
-    if (!editing) {
-      columns.forEach(btn => btn.onclick = () => layout(btn.dataset.columns));
-      layout(matchMedia('(max-width: 570px)').matches ? '1' : '2');
-    }
     let index = 0;
     let split = false;
     const groups = [...new Set(items.map(group))];
