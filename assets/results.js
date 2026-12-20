@@ -1,4 +1,4 @@
-const layoutFigure = (() => {
+const planViews = (() => {
   const file = image => 'assets/examples/' + image[0];
 
   function original(image, label) {
@@ -239,5 +239,5 @@ const layoutFigure = (() => {
   }
   gallery('editing', preciseExamples.editing);
   gallery('generation', preciseExamples.generation);
-  return layoutFigure;
+  return { layoutFigure, drawBoxes, annotate };
 })();

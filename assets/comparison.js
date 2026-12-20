@@ -8,9 +8,11 @@
   const patterns = ['InstanceDiffusion', 'EliGen', 'MIGC', 'ConsistCompose', 'MetaPoint', 'SenseNova-U1'];
   const grounded = patterns.slice(1);
   const scenes = ['Janus-Pro-7B', 'OmniGen2', 'Qwen-Image', 'BAGEL', 'Hunyuan-Image', 'SenseNova-U1'];
+  const ablation = ['w/o Boundary-Aligned RoPE'];
   const rows = {
     editing: [
-      ['postcard', edits], ['spices', edits], ['plush', ['OmniGen2', ...edits.slice(0, 4)]]
+      ['postcard', edits], ['spices', edits], ['plush', ['OmniGen2', ...edits.slice(0, 4)]],
+      ['wallet', ablation], ['postcard', ablation]
     ],
     generation: [
       ['breakfast', grounded], ['grill', grounded],
@@ -24,7 +26,14 @@
   let index = 0;
   let selected = 'SenseNova-U1';
 
-  function panel(label, url) {
+  const toggle = root.querySelector('.plan');
+  toggle.onclick = () => {
+    const active = stage.classList.toggle('planned');
+    toggle.setAttribute('aria-checked', active);
+    toggle.querySelector('span').textContent = active ? 'ON' : 'OFF';
+  };
+
+  function panel(item, label, url) {
     const card = document.createElement('figure');
     const link = document.createElement('a');
     link.href = url;
@@ -35,7 +44,17 @@
     image.alt = label;
     image.loading = 'lazy';
     image.src = url;
-    link.append(image);
+    const overlay = document.createElement('span');
+    overlay.className = 'overlay';
+    if (item.source) planViews.annotate(overlay, item.operations, label === 'Input');
+    else planViews.drawBoxes(overlay, item.plan);
+    // Align the overlay with the contained image, excluding letterboxing.
+    image.onload = () => {
+      const scale = (image.naturalWidth / image.naturalHeight) / (item.result[1] / item.result[2]);
+      overlay.style.width = Math.min(1, scale) * 100 + '%';
+      overlay.style.height = Math.min(1, 1 / scale) * 100 + '%';
+    };
+    link.append(image, overlay);
     const caption = document.createElement('figcaption');
     caption.textContent = label;
     card.append(link, caption);
@@ -51,14 +70,22 @@
     stage.style.setProperty('--ratio', item.result[1] + ' / ' + item.result[2]);
     const slot = document.createElement('div');
     slot.setAttribute('aria-live', 'polite');
-    stage.replaceChildren(slot, panel('PreciseGen', 'assets/examples/' + item.result[0]));
-    stage.prepend(item.source ? panel('Input', 'assets/examples/' + item.source[0]) : layoutFigure(item));
+    const result = methods === ablation && name === 'postcard'
+      ? 'assets/comparison/postcard-with.png' : 'assets/examples/' + item.result[0];
+    stage.replaceChildren(slot, panel(item, 'PreciseGen', result));
+    stage.prepend(item.source ? panel(item, 'Input', 'assets/examples/' + item.source[0]) : planViews.layoutFigure(item));
+    models.hidden = methods === ablation;
+    if (methods === ablation) {
+      models.replaceChildren();
+      slot.append(panel(item, ablation[0], 'assets/comparison/' + name + '-without.png'));
+      return;
+    }
     function choose(method) {
       selected = method;
       for (const button of models.children) button.setAttribute('aria-pressed', button.textContent === method);
       const key = name + '-' + methods.indexOf(method);
       const ext = key === 'flags-0' ? '.jpeg' : '.png';
-      slot.replaceChildren(panel(method, 'assets/comparison/' + key + ext));
+      slot.replaceChildren(panel(item, method, 'assets/comparison/' + key + ext));
     }
     models.replaceChildren(...methods.map(method => {
       const button = document.createElement('button');
