@@ -14,7 +14,7 @@
     border-color: #b96732;
     background: #fff4eb;
 }
-#comparison .editing { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#comparison .stage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #comparison .stage a {
     display: block;
     aspect-ratio: var(--ratio);
@@ -27,6 +27,6 @@
 #comparison figcaption { justify-content: center; font-weight: 700; }
 #comparison .stage > figure:last-child { color: #984e20; }
 @media (max-width: 680px) {
-    #comparison .editing { grid-template-columns: 1fr; }
+    #comparison .stage { grid-template-columns: 1fr; }
     #comparison .models button { font-size: .8rem; padding: .36rem .6rem; }
 }

@@ -1,4 +1,4 @@
-(() => {
+const layoutFigure = (() => {
   const file = image => 'assets/examples/' + image[0];
 
   function original(image, label) {
@@ -43,7 +43,7 @@
     }
   }
 
-  function generationPair(item) {
+  function layoutFigure(item) {
     const layout = document.createElement('figure');
     const frame = document.createElement('div');
     frame.className = 'picture layout';
@@ -56,7 +56,11 @@
     title.textContent = 'Layout';
     label.append(title);
     layout.append(frame, label);
-    return [layout, figure(item.result, 'PreciseGen', item.caption, item.plan)];
+    return layout;
+  }
+
+  function generationPair(item) {
+    return [layoutFigure(item), figure(item.result, 'PreciseGen', item.caption, item.plan)];
   }
 
   function figure(image, title, alt, boxes) {
@@ -235,4 +239,5 @@
   }
   gallery('editing', preciseExamples.editing);
   gallery('generation', preciseExamples.generation);
+  return layoutFigure;
 })();
