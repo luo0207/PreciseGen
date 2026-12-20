@@ -38,27 +38,3 @@
     pointer-events: none;
 }
 #comparison .stage:not(.planned) .overlay { display: none; }
-#comparison .plan { display: inline-flex; align-items: center; gap: .65rem; }
-#comparison .plan span {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 3.5rem;
-    padding: .2rem .35rem;
-    background: #eae6e1;
-    border-radius: 2rem;
-    font-size: .72rem;
-}
-#comparison .plan span::before {
-    content: '';
-    width: .95rem;
-    height: .95rem;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 1px 3px #0003;
-}
-#comparison .plan[aria-checked="true"] span {
-    flex-direction: row-reverse;
-    background: #984e20;
-    color: white;
-}

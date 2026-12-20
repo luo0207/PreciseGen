@@ -157,6 +157,16 @@ const planViews = (() => {
     return card;
   }
 
+  function bindPlanSwitch(plan, stage) {
+    function setActive(active) {
+      stage.classList.toggle('planned', active);
+      plan.setAttribute('aria-checked', active);
+      plan.querySelector('span').textContent = active ? 'ON' : 'OFF';
+    }
+    plan.onclick = () => setActive(!stage.classList.contains('planned'));
+    return setActive;
+  }
+
   function gallery(id, items) {
     const editing = id === 'editing';
     const root = document.getElementById(id);
@@ -179,12 +189,7 @@ const planViews = (() => {
       return btn;
     });
 
-    function togglePlan(active) {
-      stage.classList.toggle('planned', active);
-      plan.setAttribute('aria-pressed', active);
-      plan.textContent = active ? 'Hide Plan' : 'Show Plan';
-    }
-    plan.onclick = () => togglePlan(!stage.classList.contains('planned'));
+    const togglePlan = bindPlanSwitch(plan, stage);
 
     function render() {
       const item = items[index];
@@ -239,5 +244,5 @@ const planViews = (() => {
   }
   gallery('editing', preciseExamples.editing);
   gallery('generation', preciseExamples.generation);
-  return { layoutFigure, drawBoxes, annotate };
+  return { bindPlanSwitch, layoutFigure, drawBoxes, annotate };
 })();

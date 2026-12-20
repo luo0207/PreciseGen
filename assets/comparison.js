@@ -26,12 +26,7 @@
   let index = 0;
   let selected = 'SenseNova-U1';
 
-  const toggle = root.querySelector('.plan');
-  toggle.onclick = () => {
-    const active = stage.classList.toggle('planned');
-    toggle.setAttribute('aria-checked', active);
-    toggle.querySelector('span').textContent = active ? 'ON' : 'OFF';
-  };
+  planViews.bindPlanSwitch(root.querySelector('.plan'), stage);
 
   function panel(item, label, url) {
     const card = document.createElement('figure');
