@@ -44,9 +44,6 @@
   }
 
   function generationPair(item) {
-    const caption = document.createElement('p');
-    caption.className = 'generation-caption';
-    caption.textContent = item.caption;
     const layout = document.createElement('figure');
     const frame = document.createElement('div');
     frame.className = 'picture layout';
@@ -59,7 +56,7 @@
     title.textContent = 'Layout';
     label.append(title);
     layout.append(frame, label);
-    return [layout, figure(item.result, 'PreciseGen', item.caption, item.plan), caption];
+    return [layout, figure(item.result, 'PreciseGen', item.caption, item.plan)];
   }
 
   function figure(image, title, alt, boxes) {
@@ -199,16 +196,15 @@
       choices.forEach((btn, i) => btn.setAttribute('aria-pressed', groups[i] === group(item)));
       plan.hidden = editing && !item.operations.length;
       if (plan.hidden) togglePlan(false);
-      if (!editing) {
-        const visible = items.filter(example => group(example) === group(item));
-        stage.replaceChildren(...visible.flatMap(generationPair));
-        return;
-      }
       const siblings = items.filter(other => group(other) === group(item));
       const number = siblings.length > 1 ? (siblings.indexOf(item) + 1) + ' / ' + siblings.length + ' · ' : '';
+      select('.case-bar p').textContent = number + (editing ? item.instruction : item.caption);
+      if (!editing) {
+        stage.replaceChildren(...generationPair(item));
+        return;
+      }
       compare.hidden = Boolean(item.second);
       if (item.second) split = false;
-      select('.case-bar p').textContent = number + item.instruction;
       stage.classList.toggle('split', split);
       compare.setAttribute('aria-pressed', split);
       compare.textContent = split ? 'View side by side' : 'Compare with slider';
@@ -229,15 +225,13 @@
       }
       annotate(frames[split ? 0 : 1], item.operations, false);
     }
-    if (editing) {
-      compare.onclick = () => { split = !split; render(); };
-      const step = delta => {
-        index = (index + delta + items.length) % items.length;
-        render();
-      };
-      select('.prev').onclick = () => step(-1);
-      select('.next').onclick = () => step(1);
-    }
+    if (editing) compare.onclick = () => { split = !split; render(); };
+    const step = delta => {
+      index = (index + delta + items.length) % items.length;
+      render();
+    };
+    select('.prev').onclick = () => step(-1);
+    select('.next').onclick = () => step(1);
     render();
   }
   gallery('editing', preciseExamples.editing);
