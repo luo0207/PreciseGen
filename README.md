@@ -37,7 +37,7 @@
 <a name="introduction"></a>
 ## 📷 Introduction
 
-**PreciseGen** controls object placement and size in image generation and editing. It routes each object caption to its bounding box and uses Boundary RoPE to align visual tokens with the box edges.
+**TL;DR** — A unified multimodal model can predict the right bounding box yet draw the object in the wrong place. **PreciseGen** turns the model’s own spatial reasoning into a layout plan that guides object placement and scale during image generation and editing, without adding learnable parameters.
 
 <p align="center">
   <a href="https://luo0207.github.io/PreciseGen/assets/demo.mp4"><img src="docs/demo-preview.svg" alt="Watch the PreciseGen demo" width="85%"></a>
