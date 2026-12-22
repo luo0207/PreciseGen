@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Play the PreciseGen demo</title>
+  <rect width="1280" height="720" fill="#000"/>
+  <g fill="#fff" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-size="39" font-weight="700">
+    <text x="640" y="264">PreciseGen: Enabling Precise Image Generation</text>
+    <text x="640" y="324">and Editing in Unified Multimodal Models</text>
+  </g>
+  <g transform="translate(640 423)">
+    <rect x="-68" y="-48" width="136" height="96" rx="24" fill="#ff0000"/>
+    <path fill="#fff" d="M-16 -22 L24 0 L-16 22 Z"/>
+  </g>
+</svg>

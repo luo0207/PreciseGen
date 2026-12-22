@@ -23,7 +23,7 @@
 PreciseGen controls object placement and size in image generation and editing. It routes each caption to its bounding box and uses Boundary RoPE to align visual tokens with the box edges.
 
 <p align="center">
-  <a href="https://luo0207.github.io/PreciseGen/assets/demo.mp4"><img src="https://luo0207.github.io/PreciseGen/assets/demo-cover.png" alt="Watch the PreciseGen demo" width="85%"></a>
+  <a href="https://luo0207.github.io/PreciseGen/assets/demo.mp4"><img src="docs/demo-preview.svg" alt="Watch the PreciseGen demo" width="85%"></a>
 </p>
 
 ## ⚙️ Code
