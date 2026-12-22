@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://luo0207.github.io/PreciseGen/"><img src="https://img.shields.io/badge/Project-Page-green" alt="Project Page"></a>
+  <img src="https://img.shields.io/badge/arXiv-PreciseGen-b31b1b" alt="arXiv">
   <a href="https://huggingface.co/yawenluo/PreciseGen"><img src="https://img.shields.io/badge/Hugging%20Face-Model-orange" alt="Model"></a>
   <a href="https://huggingface.co/datasets/yawenluo/PreciseGen360K"><img src="https://img.shields.io/badge/Hugging%20Face-PreciseGen360K-blue" alt="Dataset"></a>
 </p>
