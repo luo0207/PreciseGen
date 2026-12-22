@@ -1,6 +1,7 @@
 model: ckpts/SenseNova-U1-8B-MoT
 data: data
 metadata: sample/sample_data_meta_45_45_10_spatial_3_1_1.json
+exclude_subsets: [t2i_714_v4]
 output: outputs/train
 learning_rate: 1.0e-5
 total_steps: 20000

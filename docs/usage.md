@@ -114,7 +114,7 @@ bash tools/setup/download_ckpt.sh train
 
 Keep the downloaded archives separate from the prepared training data. For [configs/train.yaml](../configs/train.yaml), collect the recovered images under `data/images/` using the relative paths in the annotations. Combine per-sample JSON records into JSONL files under `data/sample/`. The launcher reads `data/sample/sample_data_meta_45_45_10_spatial_3_1_1.json`. Each entry needs a task, annotation path relative to the data directory, length and repeat_time. See [the demo metadata](../demo/train/metadata.json) for the format. The launcher fills in the image root and preserves sampling weights.
 
-The three archives alone do not supply the original weighted metadata or all seven training subsets. Exact reproduction of the 45/45/10 mix and 3/1/1 spatial split requires those additional inputs. For a different mix, set `metadata` in the training config to your prepared metadata file. Run the following command once the data is prepared.
+The default configuration skips `t2i_714_v4` in older metadata files. You can omit its entry and annotations. The three archives do not include the original sampling weights or the GPT editing pairs. Prepare metadata for the subsets you have and set `metadata` in the training config to its path.
 
 ```bash
 bash tools/train/train.sh --gpus 8

@@ -12,8 +12,12 @@ ROOT = Path(__file__).resolve().parent
 TRAIN = ROOT / "trainer"
 
 
-def prepare_data(root, metadata, output):
+def prepare_data(root, metadata, output, exclude_subsets=()):
     meta = json.loads((root / metadata).read_text())
+    for name in exclude_subsets:
+        meta.pop(name, None)
+    if not meta:
+        raise ValueError("No training subsets remain after filtering")
     if not (root / "images").is_dir():
         raise FileNotFoundError(root / "images")
     for item in meta.values():
@@ -66,7 +70,9 @@ def main():
         parser.error("No complete checkpoint found for --resume")
     if args.demo and world > 10:
         parser.error("Use at most 10 GPUs with the bundled dataset")
-    meta = prepare_data(args.data.resolve(), defaults["metadata"], output)
+    meta = prepare_data(
+        args.data.resolve(), defaults["metadata"], output, defaults.get("exclude_subsets", ())
+    )
     os.environ.update(
         TRAIN_WORKERS=str(defaults.get("num_workers", 8)),
         CPU_OFFLOAD=str(int(defaults.get("cpu_offload", False))),
