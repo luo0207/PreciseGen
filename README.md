@@ -1,8 +1,7 @@
-<p align="center">
-  <img src="https://luo0207.github.io/PreciseGen/assets/PreciseGen.png" alt="PreciseGen" width="45%">
-</p>
-
-<h1 align="center">Enabling Precise Image Generation and Editing in Unified Multimodal Models</h1>
+<h1 align="center">
+  <img src="docs/precisegen.svg" alt="PreciseGen" width="56%"><br>
+  Enabling Precise Image Generation and Editing in Unified Multimodal Models
+</h1>
 
 <div align="center">
   <p><a href="https://luo0207.github.io/yawenluo/">Yawen Luo</a><sup>1</sup> <a href="https://www.nxzhao.com/">Nanxuan Zhao</a><sup>2,†</sup> <a href="https://chenziwe.com/">Ziwen Chen</a><sup>2</sup> <a href="https://difanliu.github.io/">Difan Liu</a><sup>2</sup><br>
