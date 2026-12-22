@@ -1,0 +1,10 @@
+model: ckpts/SenseNova-U1-8B-MoT
+data: demo/train
+metadata: metadata.json
+output: outputs/train-demo
+learning_rate: 1.0e-5
+total_steps: 2
+save_steps: 2
+num_workers: 1
+seq_length: 8192
+cpu_offload: true
