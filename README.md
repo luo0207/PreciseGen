@@ -18,6 +18,8 @@
   <a href="https://huggingface.co/datasets/yawenluo/PreciseGen360K"><img src="https://img.shields.io/badge/Hugging%20Face-PreciseGen360K-blue" alt="Dataset"></a>
 </p>
 
+> **Note:** The original research was conducted during Yawen Luo’s internship at Adobe Research. All open-source materials for PreciseGen are part of an independent reproduction. Implementation details and results may differ from the original work. This release has no official affiliation with Adobe.
+
 ## 📋 Table of Contents
 
 - [Introduction and demo video](#introduction)
