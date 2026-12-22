@@ -6,6 +6,8 @@ Run all commands from the repository root.
 
 ## Environment setup
 
+Use Linux x86-64, a BF16-capable NVIDIA GPU and a CUDA 12.8-compatible driver. Allow about 35 GB of disk space for the inference weights. [uv](https://docs.astral.sh/uv/) manages Python 3.11 and the packages for each environment. The launch scripts select the matching interpreter automatically.
+
 Run `uv --version`. If uv is missing, use the [official Linux installer](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
@@ -132,7 +134,7 @@ bash tools/train/train.sh --gpus 8 --nodes 2 --node-rank 1 --master-addr 10.0.0.
 
 The training script uses torchrun. The default weight parallel size is the smaller of 8 and the global GPU count. Set `--wp` to 1, 2, 4 or 8 if needed. It must divide the global GPU count. A single GPU may run out of memory during training.
 
-Training updates the generation branch and flow matching modules. Checkpoints are saved locally every 200 steps by default. Add `--resume` to continue with the same data and parallel settings.
+Training updates the generation branch and flow matching modules for 20,000 steps at a learning rate of `1e-5` by default. Checkpoints are saved locally every 200 steps by default. Add `--resume` to continue with the same data and parallel settings.
 
 ### Test your checkpoint
 
