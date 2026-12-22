@@ -37,7 +37,7 @@
 <a name="introduction"></a>
 ## 📷 Introduction
 
-**TL;DR** — A unified multimodal model can predict the right bounding box yet draw the object in the wrong place. **PreciseGen** turns the model’s own spatial reasoning into a layout plan that guides object placement and scale during image generation and editing, without adding learnable parameters.
+**TL;DR:** PreciseGen enables precise image generation and editing in unified multimodal models by planning object boxes and captions, routing each caption solely to visual tokens inside its box, and shifting boundary tokens' RoPE indices to the exact box edges.
 
 <p align="center">
   <a href="https://luo0207.github.io/PreciseGen/assets/demo.mp4"><img src="docs/demo-preview.svg" alt="Watch the PreciseGen demo" width="85%"></a>
