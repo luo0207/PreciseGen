@@ -1,6 +1,28 @@
 const planViews = (() => {
   const file = image => 'assets/examples/' + image[0];
 
+  function loadPreview(img, url) {
+    img.decoding = 'async';
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = url;
+    };
+    img.src = url.replace('assets/', 'assets/previews/') + '.webp';
+  }
+
+  function warm(button, urls) {
+    const preload = () => {
+      if (navigator.connection?.saveData) return;
+      for (const url of urls()) {
+        const img = new Image();
+        img.fetchPriority = 'low';
+        loadPreview(img, url);
+      }
+    };
+    button.addEventListener('pointerenter', preload);
+    button.addEventListener('focus', preload);
+  }
+
   function original(image, label) {
     const link = document.createElement('a');
     link.href = file(image);
@@ -16,7 +38,7 @@ const planViews = (() => {
     const img = new Image(image[1], image[2]);
     img.alt = alt;
     img.loading = 'lazy';
-    img.src = file(image);
+    loadPreview(img, file(image));
     frame.replaceChildren(img);
     drawBoxes(frame, boxes);
     return frame;
@@ -163,6 +185,7 @@ const planViews = (() => {
       plan.setAttribute('aria-checked', active);
       plan.querySelector('span').textContent = active ? 'ON' : 'OFF';
     }
+    setActive(true);
     plan.onclick = () => setActive(!stage.classList.contains('planned'));
     return setActive;
   }
@@ -178,9 +201,13 @@ const planViews = (() => {
     let index = 0;
     let split = false;
     const groups = [...new Set(items.map(group))];
+    const urls = item => [item.source, item.second, item.result].filter(Boolean).map(file);
+    warm(select('.next'), () => urls(items[(index + 1) % items.length]));
+    warm(select('.prev'), () => urls(items[(index + items.length - 1) % items.length]));
     const choices = groups.map(label => {
       const btn = document.createElement('button');
       btn.textContent = label;
+      warm(btn, () => urls(items.find(item => group(item) === label)));
       btn.onclick = () => {
         index = items.findIndex(item => group(item) === label);
         render();
@@ -189,13 +216,12 @@ const planViews = (() => {
       return btn;
     });
 
-    const togglePlan = bindPlanSwitch(plan, stage);
+    bindPlanSwitch(plan, stage);
 
     function render() {
       const item = items[index];
       choices.forEach((btn, i) => btn.setAttribute('aria-pressed', groups[i] === group(item)));
       plan.hidden = editing && !item.operations.length;
-      if (plan.hidden) togglePlan(false);
       const siblings = items.filter(other => group(other) === group(item));
       const number = siblings.length > 1 ? (siblings.indexOf(item) + 1) + ' / ' + siblings.length + ' · ' : '';
       const caption = select('.case-bar p');
@@ -244,5 +270,5 @@ const planViews = (() => {
   }
   gallery('editing', preciseExamples.editing);
   gallery('generation', preciseExamples.generation);
-  return { bindPlanSwitch, layoutFigure, drawBoxes, annotate };
+  return { loadPreview, warm, bindPlanSwitch, layoutFigure, drawBoxes, annotate };
 })();

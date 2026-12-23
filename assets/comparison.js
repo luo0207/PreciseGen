@@ -36,7 +36,7 @@
     const image = new Image();
     image.alt = label;
     image.loading = 'lazy';
-    image.src = url;
+    planViews.loadPreview(image, url);
     const overlay = document.createElement('span');
     overlay.className = 'overlay';
     if (item.source) planViews.annotate(overlay, item.operations, label === 'Input');
@@ -69,16 +69,19 @@
     const result = 'assets/examples/' + item.result[0];
     stage.replaceChildren(slot, panel(item, 'PreciseGen', result));
     stage.prepend(item.source ? panel(item, 'Input', 'assets/examples/' + item.source[0]) : planViews.layoutFigure(item));
+    function modelUrl(method) {
+      const key = name + '-' + methods.indexOf(method);
+      return 'assets/comparison/' + key + (key === 'flags-0' ? '.jpeg' : '.png');
+    }
     function choose(method) {
       selected = method;
       for (const button of models.children) button.setAttribute('aria-pressed', button.textContent === method);
-      const key = name + '-' + methods.indexOf(method);
-      const ext = key === 'flags-0' ? '.jpeg' : '.png';
-      slot.replaceChildren(panel(item, method, 'assets/comparison/' + key + ext));
+      slot.replaceChildren(panel(item, method, modelUrl(method)));
     }
     models.replaceChildren(...methods.map(method => {
       const button = document.createElement('button');
       button.textContent = method;
+      planViews.warm(button, () => [modelUrl(method)]);
       button.onclick = () => choose(method);
       return button;
     }));
@@ -117,9 +120,17 @@
       panel(item, 'w/o Boundary-Aligned RoPE', 'assets/comparison/' + name + '-without.png'),
       panel(item, 'w/ Boundary-Aligned RoPE', result)
     );
+    if (grid.classList.contains('zoomed')) loadDetails();
+  }
+  function loadDetails() {
+    for (const image of grid.querySelectorAll('img')) {
+      image.onerror = null;
+      image.src = image.closest('a').href;
+    }
   }
   zoom.onclick = () => {
     const active = grid.classList.toggle('zoomed');
+    if (active) loadDetails();
     zoom.setAttribute('aria-pressed', active);
     zoom.textContent = active ? 'Zoom out' : 'Zoom in';
   };
