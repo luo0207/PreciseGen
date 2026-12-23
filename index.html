@@ -14,10 +14,10 @@
   <link rel="stylesheet" href="assets/comparison.css?v=method2">
   <script defer src="assets/comparison.js?v=study1"></script>
   <script defer src="assets/page.js"></script>
-  <link rel="stylesheet" href="assets/routing.css">
-  <script defer src="assets/routing.js"></script>
-  <link rel="stylesheet" href="assets/explore.css">
-  <script defer src="assets/explore.js"></script>
+  <link rel="stylesheet" href="assets/routing.css?v=paper3">
+  <script defer src="assets/routing.js?v=paper3"></script>
+  <link rel="stylesheet" href="assets/explore.css?v=paper3">
+  <script defer src="assets/explore.js?v=paper3"></script>
 </head>
 <body>
   <!-- 填入对应内容后移除 hidden。 -->
@@ -174,48 +174,25 @@
       <h2 class="section-title">Method</h2>
       <div class="paper-copy">
         <figure class="routing">
-          <div class="route-tools">
-            <div role="group" aria-label="Highlight caption routing">
-              <button data-route="all" aria-pressed="true">Overview</button>
-              <button data-route="source" aria-pressed="false">Source</button>
-              <button data-route="target" aria-pressed="false">Target</button>
-            </div>
-            <a href="assets/planning.png" target="_blank" rel="noopener">Full image ↗</a>
-          </div>
           <div class="route-map"><img loading="lazy" width="3020" height="736" src="assets/planning.png" alt="The model plans the cat’s source and target boxes and routes the teal and yellow bandana captions to different regions."></div>
-          <figcaption aria-live="polite">Click either cat to trace its bounding box, caption and attention mask.</figcaption>
+          <figcaption aria-live="polite">Hover over or tap either cat to trace its caption and mask. <a href="assets/planning.png" target="_blank" rel="noopener">Full figure ↗</a></figcaption>
         </figure>
         <h3>Object-Level Visual Planning</h3>
         <p>Consider the instruction “Center the cat and make its bandana yellow.” The understanding tower describes the cat before and after the edit and predicts a bounding box for each state. For generation, it plans a box and caption for each object. For local edits, it only needs to plan the objects that change.</p>
         <h3>Region-Aware Routing Attention</h3>
         <p>The generation tower uses the original instruction throughout the image. Each object caption is visible only to visual tokens in its box. In this example, the source caption describes the teal bandana at the cat’s original position, while the target caption describes the yellow bandana at the center.</p>
-        <div id="explore" hidden>
-          <div class="ex-bar"><div><button data-mode="source">Source</button><button data-mode="target">Target</button></div><button id="ex-reset">↺ Reset</button></div>
-          <div class="ex-guide">Drag the orange edge to resize the box. Follow the highlighted row across the mask.</div>
-          <div class="ex-pair">
-            <div id="ex-image" class="ex-drag">
-              <svg viewBox="0 0 320 200" aria-hidden="true">
-                <svg id="ex-crop" preserveAspectRatio="none" width="320" height="200"><image href="assets/planning.png" width="1200" height="292" preserveAspectRatio="none"/></svg>
-                <path fill="#10182866" d="M0 0H320V80H0ZM0 120H320V200H0Z"/>
-                <rect id="ex-box" y="40" height="120" stroke="var(--tone)" stroke-width="3" fill="var(--tone)" fill-opacity=".16"/>
-                <g id="ex-grid"></g>
-              </svg>
-              <i class="ex-edge"></i>
+        <div class="boundary-detail" id="explore">
+          <figure>
+            <div class="rope-art">
+              <img width="1410" height="865" src="assets/boundary.png" alt="The purple position follows the box corner while the black position stays at the token center.">
             </div>
-            <div class="ex-mask">
-              <strong>Attention mask</strong>
-              <div id="ex-table"></div>
-              <div id="ex-count"></div>
-            </div>
+            <figcaption>Drag the green edge in the inset. <a href="assets/boundary.png" target="_blank" rel="noopener">Full figure ↗</a></figcaption>
+          </figure>
+          <div>
+            <h3>Boundary-Aligned RoPE</h3>
+            <p>The box edge can move without leaving a single token. The black dot stays at the token center. When the token attends to the object caption, PreciseGen uses the purple dot at the exact box corner instead.</p>
           </div>
-          <label for="ex-slider">Right edge <output id="ex-x"></output></label>
-          <input type="range" id="ex-slider" step="1" max="800">
-          <h3>Boundary-Aligned RoPE</h3>
-          <div class="ex-guide">Drag within the enlarged token. The grid position stays fixed while the aligned position follows the box edge for object-caption attention.</div>
-          <div class="ex-pair" id="ex-views"></div>
-          <div class="ex-bar"><span id="ex-delta"></span><a href="assets/boundary.png" target="_blank" rel="noopener">Original figure ↗</a></div>
         </div>
-        <noscript><h3>Boundary-Aligned RoPE</h3><a class="diagram" href="assets/boundary.png"><img src="assets/boundary.png" alt="The rotary position shifts to the precise box edge."></a></noscript>
       </div>
     </section>
   </div>
