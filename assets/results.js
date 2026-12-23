@@ -244,7 +244,7 @@ const planViews = (() => {
       plan.setAttribute('aria-checked', active);
       plan.querySelector('span').textContent = active ? 'ON' : 'OFF';
     }
-    setActive(true);
+    setActive(plan.getAttribute('aria-checked') === 'true');
     plan.onclick = () => setActive(!stage.classList.contains('planned'));
     return setActive;
   }

@@ -111,17 +111,17 @@
   const grid = study.querySelector('.stage');
   const zoom = study.querySelector('.zoom');
   // PreciseGen-Demo slides 11–12 and 14–15, per column.
-  // [left%, top%, width%, height%, slide frame ratio, boundary segments%]
+  // [left%, top%, width%, height%, boundary segments%]
   const zones = {
     postcard: [
-      [[67.749, 29.558, 15.538, 11.418, 1.81448, [[42.667, 50.809, 42.667, 100.0], [42.667, 50.809, 100.0, 50.809]]], [83.287, 51.289, 15.539, 11.418, 1.81448, [[83.111, 0.0, 83.111, 58.872], [0.0, 58.872, 83.111, 58.872]]]],
-      [[67.708, 28.768, 15.625, 13.052, 1.58453, [[40.447, 47.184, 40.447, 100.0], [40.447, 47.184, 100.003, 47.184]]], [83.264, 50.46, 15.625, 13.051, 1.58453, [[84.89, 0.0, 84.89, 61.271], [0.0, 61.266, 84.89, 61.266]]]],
-      [[67.749, 28.729, 15.538, 13.076, 1.58453, [[40.444, 47.184, 40.444, 100.0], [40.444, 47.184, 100.0, 47.184]]], [83.287, 50.46, 15.539, 13.076, 1.58453, [[85.332, 0.0, 85.332, 61.271], [0.0, 61.266, 85.335, 61.266]]]]
+      [[67.749, 29.558, 15.538, 11.418, [[42.667, 50.809, 42.667, 100.0], [42.667, 50.809, 100.0, 50.809]]], [83.287, 51.289, 15.539, 11.418, [[83.111, 0.0, 83.111, 58.872], [0.0, 58.872, 83.111, 58.872]]]],
+      [[67.708, 28.768, 15.625, 13.052, [[40.447, 47.184, 40.447, 100.0], [40.447, 47.184, 100.003, 47.184]]], [83.264, 50.46, 15.625, 13.051, [[84.89, 0.0, 84.89, 61.271], [0.0, 61.266, 84.89, 61.266]]]],
+      [[67.749, 28.729, 15.538, 13.076, [[40.444, 47.184, 40.444, 100.0], [40.444, 47.184, 100.0, 47.184]]], [83.287, 50.46, 15.539, 13.076, [[85.332, 0.0, 85.332, 61.271], [0.0, 61.266, 85.335, 61.266]]]]
     ],
     wallet: [
-      [[77.018, 25.098, 14.649, 12.304, 1.78567, [[0.0, 42.062, 100.0, 42.062]]], [68.685, 43.262, 14.648, 12.304, 1.78567, [[32.001, 0.0, 32.001, 100.0]]]],
-      [[77.018, 24.316, 14.649, 13.868, 1.58453, [[0.0, 40.143, 100.0, 40.143]]], [68.685, 42.48, 14.648, 13.868, 1.58453, [[30.223, 0.0, 30.223, 100.0]]]],
-      [[77.018, 24.316, 14.649, 13.868, 1.58453, [[0.0, 40.143, 100.0, 40.143]]], [68.685, 42.48, 14.648, 13.868, 1.58453, [[30.223, 0.0, 30.223, 100.0]]]]
+      [[77.018, 25.098, 14.649, 12.304, [[0.0, 42.062, 100.0, 42.062]]], [68.685, 43.262, 14.648, 12.304, [[32.001, 0.0, 32.001, 100.0]]]],
+      [[77.018, 24.316, 14.649, 13.868, [[0.0, 40.143, 100.0, 40.143]]], [68.685, 42.48, 14.648, 13.868, [[30.223, 0.0, 30.223, 100.0]]]],
+      [[77.018, 24.316, 14.649, 13.868, [[0.0, 40.143, 100.0, 40.143]]], [68.685, 42.48, 14.648, 13.868, [[30.223, 0.0, 30.223, 100.0]]]]
     ],
   };
   function detailPanel(item, label, url, column) {
@@ -129,14 +129,22 @@
     const overview = card.querySelector('a');
     const frame = overview.querySelector('.overlay');
     const names = item.name === 'postcard' ? ['upper left corner', 'lower right corner'] : ['top edge', 'left edge'];
-    zones[item.name][column].forEach(([x,y,w,h,ratio,lines], i) => {
+    // Preserve the slide centers at the same pixel scale across all six originals.
+    const [width,height] = item.name === 'wallet' ? [1536,1024] : column === 1 ? [1440,1088] : [1448,1086];
+    const w = 22500 / width, h = 14200 / height;
+    zones[item.name][column].forEach(([left,top,oldW,oldH,lines], i) => {
+      const x = left + (oldW-w)/2, y = top + (oldH-h)/2;
+      // Extend guides to the new crop edges while preserving their source coordinates.
+      const project = (v,scale) => v <= 0 ? 0 : v >= 100 ? 100 : 50 + (v-50)*scale;
+      const px = v => project(v,oldW/w);
+      const py = v => project(v,oldH/h);
       const marker = document.createElement('span');
       marker.className = 'zone zone-' + i;
       marker.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
       frame.append(marker);
       const detail = overview.cloneNode(false);
       detail.className = 'crop zone-' + i;
-      detail.style.aspectRatio = ratio;
+      detail.style.aspectRatio = '225 / 142';
       const image = new Image();
       image.alt = label + ' · ' + names[i];
       image.loading = 'lazy';
@@ -145,7 +153,7 @@
       const guides = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       guides.setAttribute('viewBox','0 0 100 100');
       guides.setAttribute('preserveAspectRatio','none');
-      guides.innerHTML = lines.map(([a,b,c,d]) => `<path d="M${a} ${b}L${c} ${d}"/>`).join('');
+      guides.innerHTML = lines.map(([a,b,c,d]) => `<path d="M${px(a)} ${py(b)}L${px(c)} ${py(d)}"/>`).join('');
       detail.append(image, guides);
       card.append(detail);
     });
