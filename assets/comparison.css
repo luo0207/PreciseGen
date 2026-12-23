@@ -40,20 +40,21 @@
 :is(#comparison, #ablation) .stage:not(.planned) .overlay { display: none; }
 
 .detail-view { display: block; position: absolute; inset: 0; }
-#ablation .stage { --crop-x: 58.2%; }
-#ablation .stage:not(.hide-details) .overview::after {
-    content: ''; position: absolute; left: var(--crop-x); top: var(--crop-y);
-    width: 40%; height: 40%; border: 2px solid #fff; border-radius: 3px;
-    box-shadow: 0 0 0 1px #2229, inset 0 0 0 1px #2229;
+#ablation .zone-0 { --zone: #2196f3; }
+#ablation .zone-1 { --zone: #ff8000; }
+#ablation .zone { position: absolute; outline: 2px solid var(--zone); }
+#ablation .stage .crop {
+    margin-top: .8rem; border-radius: 3px; outline: 2px solid var(--zone);
 }
-#ablation .crop { margin-top: .6rem; }
-#ablation .crop img { transform-origin: 0 0; transform: scale(2.5) translate(calc(-1 * var(--crop-x)), calc(-1 * var(--crop-y))); }
-#ablation .crop::after {
-    content: '2.5×'; position: absolute; top: 8px; left: 8px;
-    font: 600 12px/1.6 Lato,sans-serif; color: white; background: #151821b8;
-    padding: 1px 7px; border-radius: 5px;
+#ablation .crop img { position: absolute; object-fit: fill; max-width: none; }
+#ablation .crop svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ablation .crop path { stroke: #90ee90; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+#ablation .stage:not(.planned) .crop svg,
+#ablation .hide-details :is(.zone,.crop) { display: none; }
+@media(min-width:681px) {
+    #ablation .stage figure { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-items: center; }
+    #ablation .stage .crop { width: 100%; }
 }
-#ablation .hide-details .crop { display: none; }
 #ablation h3 { text-align: center; }
 .paper-copy { max-width: 900px; margin: auto; line-height: 1.65; font-size: 1.05rem; color: #333; }
 .paper-copy p + p { margin-top: .85rem; }
