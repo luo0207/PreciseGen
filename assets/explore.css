@@ -5,5 +5,5 @@
 .rope-art {position:relative}
 .rope-art img,.rope-art>svg {display:block;width:100%;height:auto}
 .rope-art>svg {position:absolute;inset:0;pointer-events:none}
-.rope-art .drag {pointer-events:all;cursor:ew-resize;touch-action:pan-y}
-.rope-art .drag:focus-visible {outline:5px solid #792165}
+.rope-art .replay {pointer-events:all;cursor:pointer}
+.rope-art .replay:focus-visible {outline:5px solid #792165}
