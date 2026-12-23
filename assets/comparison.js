@@ -152,7 +152,7 @@
       magnifier.setAttribute('viewBox','0 0 24 24');
       magnifier.setAttribute('aria-hidden','true');
       magnifier.innerHTML = '<circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13M10 7V13"/>';
-      heading.append(badge, magnifier, 'Zoom · ' + names[i]);
+      heading.append(badge, magnifier, 'Zoom');
       const detail = overview.cloneNode(false);
       detail.className = 'crop zone-' + i;
       detail.style.aspectRatio = '225 / 142';
