@@ -141,7 +141,18 @@
       const marker = document.createElement('span');
       marker.className = 'zone zone-' + i;
       marker.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+      const letter = i ? 'B' : 'A';
+      marker.dataset.letter = letter;
       frame.append(marker);
+      const heading = document.createElement('div');
+      heading.className = 'crop-heading zone-' + i;
+      const badge = document.createElement('span');
+      badge.textContent = letter;
+      const magnifier = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      magnifier.setAttribute('viewBox','0 0 24 24');
+      magnifier.setAttribute('aria-hidden','true');
+      magnifier.innerHTML = '<circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13M10 7V13"/>';
+      heading.append(badge, magnifier, 'Zoom · ' + names[i]);
       const detail = overview.cloneNode(false);
       detail.className = 'crop zone-' + i;
       detail.style.aspectRatio = '225 / 142';
@@ -155,7 +166,7 @@
       guides.setAttribute('preserveAspectRatio','none');
       guides.innerHTML = lines.map(([a,b,c,d]) => `<path d="M${px(a)} ${py(b)}L${px(c)} ${py(d)}"/>`).join('');
       detail.append(image, guides);
-      card.append(detail);
+      card.append(heading, detail);
     });
     return card;
   }
