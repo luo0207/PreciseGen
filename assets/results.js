@@ -1,7 +1,65 @@
 const planViews = (() => {
   const file = image => 'assets/examples/' + image[0];
 
+  // Keep URLs, not decoded bitmaps, for the full gallery.
+  const pending = new Set();
+  const ready = new Set();
+  let busy = false;
+  let started = false;
+  function enqueue(url) {
+    if (!ready.has(url)) pending.add(url);
+  }
+  function panels() {
+    return [...document.querySelectorAll('.stage img[data-original]')];
+  }
+  async function advance() {
+    if (!started || busy || document.hidden || !pending.size) return;
+    const displayed = panels().filter(img => pending.has(img.dataset.original));
+    const visible = displayed.find(img => {
+      const rect = img.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < innerHeight;
+    });
+    const url = (visible || displayed[0])?.dataset.original || pending.values().next().value;
+    busy = true;
+    pending.delete(url);
+    try {
+      const full = new Image();
+      full.fetchPriority = 'low';
+      full.src = url;
+      await full.decode();
+      ready.add(url);
+      for (const img of panels()) {
+        if (img.dataset.original === url) {
+          img.onerror = null;
+          img.src = url;
+        }
+      }
+    } catch {
+      // Leave the preview in place. Revisiting the case can retry the original.
+    } finally {
+      busy = false;
+      setTimeout(advance, 250);
+    }
+  }
+  for (const item of Object.values(preciseExamples).flat()) {
+    for (const image of [item.source, item.second, item.result]) {
+      if (image) enqueue(file(image));
+    }
+  }
+  window.addEventListener('load', () => {
+    started = true;
+    advance();
+  });
+  document.addEventListener('visibilitychange', advance);
+
   function loadPreview(img, url) {
+    img.dataset.original = url;
+    if (ready.has(url)) {
+      img.src = url;
+      return;
+    }
+    enqueue(url);
+    if (started && !busy) queueMicrotask(advance);
     img.decoding = 'async';
     img.onerror = () => {
       img.onerror = null;
@@ -14,6 +72,7 @@ const planViews = (() => {
     const preload = () => {
       if (navigator.connection?.saveData) return;
       for (const url of urls()) {
+        if (ready.has(url)) continue;
         const img = new Image();
         img.fetchPriority = 'low';
         loadPreview(img, url);
@@ -270,5 +329,5 @@ const planViews = (() => {
   }
   gallery('editing', preciseExamples.editing);
   gallery('generation', preciseExamples.generation);
-  return { loadPreview, warm, bindPlanSwitch, layoutFigure, drawBoxes, annotate };
+  return { enqueue, loadPreview, warm, bindPlanSwitch, layoutFigure, drawBoxes, annotate };
 })();

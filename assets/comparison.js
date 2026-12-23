@@ -20,6 +20,16 @@
       ['doughnuts', patterns], ['stones', patterns], ['macaron-type', patterns]
     ]
   };
+  function modelUrl(name, index) {
+    const key = name + '-' + index;
+    return 'assets/comparison/' + key + (key === 'flags-0' ? '.jpeg' : '.png');
+  }
+  for (const [name, methods] of Object.values(rows).flat()) {
+    methods.forEach((_, i) => planViews.enqueue(modelUrl(name, i)));
+  }
+  for (const name of ['postcard-with', 'postcard-without', 'wallet-without']) {
+    planViews.enqueue('assets/comparison/' + name + '.png');
+  }
   let task = 'editing';
   let index = 0;
   let selected = 'SenseNova-U1';
@@ -69,19 +79,15 @@
     const result = 'assets/examples/' + item.result[0];
     stage.replaceChildren(slot, panel(item, 'PreciseGen', result));
     stage.prepend(item.source ? panel(item, 'Input', 'assets/examples/' + item.source[0]) : planViews.layoutFigure(item));
-    function modelUrl(method) {
-      const key = name + '-' + methods.indexOf(method);
-      return 'assets/comparison/' + key + (key === 'flags-0' ? '.jpeg' : '.png');
-    }
     function choose(method) {
       selected = method;
       for (const button of models.children) button.setAttribute('aria-pressed', button.textContent === method);
-      slot.replaceChildren(panel(item, method, modelUrl(method)));
+      slot.replaceChildren(panel(item, method, modelUrl(name, methods.indexOf(method))));
     }
     models.replaceChildren(...methods.map(method => {
       const button = document.createElement('button');
       button.textContent = method;
-      planViews.warm(button, () => [modelUrl(method)]);
+      planViews.warm(button, () => [modelUrl(name, methods.indexOf(method))]);
       button.onclick = () => choose(method);
       return button;
     }));
