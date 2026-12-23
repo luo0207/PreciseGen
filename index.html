@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="assets/comparison.css?v=method2">
   <script defer src="assets/comparison.js?v=study1"></script>
   <script defer src="assets/page.js"></script>
+  <link rel="stylesheet" href="assets/routing.css">
+  <script defer src="assets/routing.js"></script>
 </head>
 <body>
   <!-- 填入对应内容后移除 hidden。 -->
@@ -169,7 +171,18 @@
     <section class="section" id="method">
       <h2 class="section-title">Method</h2>
       <div class="paper-copy">
-        <a class="diagram" href="assets/planning.png" target="_blank" rel="noopener"><img loading="lazy" width="3020" height="736" src="assets/planning.png" alt="The model plans the cat’s source and target boxes and routes the teal and yellow bandana captions to different regions."></a>
+        <figure class="routing">
+          <div class="route-tools">
+            <div role="group" aria-label="Highlight caption routing">
+              <button data-route="all" aria-pressed="true">Overview</button>
+              <button data-route="source" aria-pressed="false">Source</button>
+              <button data-route="target" aria-pressed="false">Target</button>
+            </div>
+            <a href="assets/planning.png" target="_blank" rel="noopener">Full image ↗</a>
+          </div>
+          <div class="route-map"><img loading="lazy" width="3020" height="736" src="assets/planning.png" alt="The model plans the cat’s source and target boxes and routes the teal and yellow bandana captions to different regions."></div>
+          <figcaption aria-live="polite">Click either cat to trace its bounding box, caption and attention mask.</figcaption>
+        </figure>
         <h3>Object-Level Visual Planning</h3>
         <p>Consider the instruction “Center the cat and make its bandana yellow.” The understanding tower describes the cat before and after the edit and predicts a bounding box for each state. For generation, it plans a box and caption for each object. For local edits, it only needs to plan the objects that change.</p>
         <h3>Region-Aware Routing Attention</h3>
