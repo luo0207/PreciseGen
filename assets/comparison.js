@@ -110,6 +110,20 @@
   const study = document.querySelector('#ablation');
   const grid = study.querySelector('.stage');
   const zoom = study.querySelector('.zoom');
+  function detailPanel(item, label, url) {
+    const card = panel(item, label, url);
+    const overview = card.querySelector('a');
+    overview.className = 'overview';
+    const detail = overview.cloneNode(false);
+    detail.className = 'crop';
+    const image = new Image();
+    image.alt = label + ' · 2.5× detail';
+    image.loading = 'lazy';
+    planViews.loadPreview(image, url);
+    detail.append(image);
+    card.append(detail);
+    return card;
+  }
   const samples = ['postcard', 'wallet'];
   let current = 0;
   planViews.bindPlanSwitch(study.querySelector('.plan'), grid);
@@ -120,25 +134,18 @@
     const result = name === 'postcard' ? 'assets/comparison/postcard-with.png' : 'assets/examples/' + item.result[0];
     study.querySelector('.case-bar p').textContent = (current + 1) + ' / ' + samples.length + ' · ' + item.instruction;
     grid.style.setProperty('--ratio', item.result[1] + ' / ' + item.result[2]);
-    grid.style.setProperty('--focus', name === 'postcard' ? '97% 46%' : '97% 50%');
+    // A 2.5× crop covers 40% of each axis. Keep the same region across columns.
+    grid.style.setProperty('--crop-y', name === 'postcard' ? '27.6%' : '30%');
     grid.replaceChildren(
-      panel(item, 'Input', 'assets/examples/' + item.source[0]),
-      panel(item, 'w/o Boundary-Aligned RoPE', 'assets/comparison/' + name + '-without.png'),
-      panel(item, 'w/ Boundary-Aligned RoPE', result)
+      detailPanel(item, 'Input', 'assets/examples/' + item.source[0]),
+      detailPanel(item, 'w/o Boundary-Aligned RoPE', 'assets/comparison/' + name + '-without.png'),
+      detailPanel(item, 'w/ Boundary-Aligned RoPE', result)
     );
-    if (grid.classList.contains('zoomed')) loadDetails();
-  }
-  function loadDetails() {
-    for (const image of grid.querySelectorAll('img')) {
-      image.onerror = null;
-      image.src = image.closest('a').href;
-    }
   }
   zoom.onclick = () => {
-    const active = grid.classList.toggle('zoomed');
-    if (active) loadDetails();
-    zoom.setAttribute('aria-pressed', active);
-    zoom.textContent = active ? 'Zoom out' : 'Zoom in';
+    const hidden = grid.classList.toggle('hide-details');
+    zoom.setAttribute('aria-expanded', String(!hidden));
+    zoom.textContent = hidden ? 'Show details' : 'Hide details';
   };
   study.querySelector('.prev').onclick = () => showStudy(-1);
   study.querySelector('.next').onclick = () => showStudy(1);
