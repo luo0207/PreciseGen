@@ -21,7 +21,12 @@
     </svg>`);
     const find = s => art.querySelector(s);
     const dot = find('#aligned'), arrow = find('#trajectory'), label = find('#pt');
-    let frame;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame, restart;
+    function stop() {
+      cancelAnimationFrame(frame);
+      clearTimeout(restart);
+    }
     function draw(t) {
       dot.setAttribute('cx',1180-120*t);
       dot.setAttribute('cy',340-94*t);
@@ -30,24 +35,31 @@
       label.style.opacity=Math.max(0,(t-.85)/.15);
     }
     function play() {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
+      stop();
       const startTime=performance.now();
       function tick(now) {
         const t=Math.min(1,Math.max(0,(now-startTime-450)/1450));
         draw(t*t*(3-2*t));
         if(t<1) frame=requestAnimationFrame(tick);
+        else if(!reduced.matches) restart=setTimeout(play,2000);
       }
       draw(0);
       frame=requestAnimationFrame(tick);
     }
-    const observer=new IntersectionObserver(([entry])=>{
-      if(entry.intersectionRatio>=.55) play();
-    },{threshold:.55});
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      draw(0);
-      observer.observe(art);
+    let visible=false;
+    function sync() {
+      stop();
+      if(reduced.matches) draw(1);
+      else if(visible && !document.hidden) play();
     }
+    const observer=new IntersectionObserver(([entry])=>{
+      visible=entry.intersectionRatio>=.55;
+      sync();
+    },{threshold:.55});
+    if(!reduced.matches) draw(0);
+    observer.observe(art);
+    reduced.addEventListener('change',sync);
+    document.addEventListener('visibilitychange',sync);
     find('.replay').onclick=play;
     find('.replay').onkeydown=e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}
