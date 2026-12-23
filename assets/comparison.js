@@ -70,6 +70,9 @@
   function render() {
     const [name, methods] = rows[task][index];
     const item = preciseExamples[task].find(example => example.name === name);
+    root.querySelectorAll('[data-note]').forEach(note => {
+      note.hidden = note.dataset.note !== task;
+    });
     tasks.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.task === task));
     root.querySelector('.case-bar p').textContent =
       (index + 1) + ' / ' + rows[task].length + ' · ' + (item.instruction || item.caption);

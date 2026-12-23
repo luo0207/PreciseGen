@@ -1,3 +1,10 @@
+#comparison .task-note {
+    margin: .8rem auto 0;
+    text-align: center;
+    color: #586270;
+    font-size: .96rem;
+    line-height: 1.5;
+}
 #comparison .models {
     display: flex;
     flex-wrap: wrap;

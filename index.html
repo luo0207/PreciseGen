@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="assets/results.css?v=switch10">
   <script defer src="assets/cases.js?v=shifts1"></script>
   <script defer src="assets/results.js?v=equal4"></script>
-  <link rel="stylesheet" href="assets/comparison.css?v=zoomAB">
-  <script defer src="assets/comparison.js?v=zoomShort"></script>
+  <link rel="stylesheet" href="assets/comparison.css?v=qual1">
+  <script defer src="assets/comparison.js?v=qual1"></script>
   <script defer src="assets/page.js"></script>
   <link rel="stylesheet" href="assets/routing.css?v=paper3">
   <script defer src="assets/routing.js?v=paper3"></script>
@@ -124,10 +124,14 @@
 
   <div class="content-card">
     <section class="section gallery" id="comparison" aria-labelledby="comparison-title">
-      <h2 class="section-title" id="comparison-title">Comparison on Plan Following</h2>
+      <h2 class="section-title" id="comparison-title">Qualitative Comparisons</h2>
       <div class="choices" role="group" aria-label="Comparison task">
         <button data-task="editing" aria-pressed="true">Image Editing</button>
         <button data-task="generation" aria-pressed="false">Layout-Controlled Image Generation</button>
+      </div>
+      <div class="task-note" aria-live="polite">
+        <p data-note="editing">The boxes show PreciseGen’s editing plan for comparison and are not provided to the baselines.</p>
+        <p data-note="generation" hidden>The boxes show the target position and size of each object in the layout.</p>
       </div>
       <div class="case-bar">
         <button class="prev" aria-label="Previous comparison">‹</button>
