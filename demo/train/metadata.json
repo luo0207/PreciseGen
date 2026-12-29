@@ -1,0 +1,14 @@
+{
+  "Fine_T2I": {
+    "task": "t2i",
+    "annotation": "t2i.jsonl",
+    "length": 10,
+    "repeat_time": 1
+  },
+  "ConceptEdit": {
+    "task": "it2i",
+    "annotation": "it2i.jsonl",
+    "length": 10,
+    "repeat_time": 1
+  }
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv*/
+ckpts/
+outputs/
+/data/
+*.log
+/trainer/RUN/
+/trainer/local:/
