@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="https://luo0207.github.io/PreciseGen/"><img src="https://img.shields.io/badge/Project-Page-green" alt="Project Page"></a>
-  <img src="https://img.shields.io/badge/arXiv-PreciseGen-b31b1b" alt="arXiv">
+  <a href="https://arxiv.org/abs/2612.47191"><img src="https://img.shields.io/badge/arXiv-2612.47191-b31b1b" alt="arXiv"></a>
+  <a href="https://huggingface.co/papers/2612.47191"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Paper-ffcc4d" alt="HF Paper"></a>
   <a href="https://huggingface.co/yawenluo/PreciseGen"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-orange" alt="Model"></a>
   <a href="https://huggingface.co/datasets/yawenluo/PreciseGen360K"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-PreciseGen360K-blue" alt="Dataset"></a>
 </p>
@@ -31,6 +32,7 @@
   - [Demo training](#1-demo-training)
   - [Full training](#2-full-training)
   - [Test a checkpoint](#3-test-a-checkpoint)
+- [BibTeX](#bibtex)
 - [Acknowledgements](#acknowledgements)
 
 <a name="introduction"></a>
@@ -126,6 +128,20 @@ Convert the demo checkpoint to Hugging Face format and run inference.
 bash tools/train/convert_ckpt.sh --src outputs/train-demo/checkpoints/2 \
   --tgt ckpts/demo-step-2 --extras-from ckpts/SenseNova-U1-8B-MoT
 bash tools/inference/t2i.sh --model ckpts/demo-step-2 --output outputs/demo-step-2
+```
+
+## BibTeX
+
+```bibtex
+@misc{luo2026precisegenenablingpreciseimage,
+      title={PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models},
+      author={Yawen Luo and Nanxuan Zhao and Ziwen Chen and Difan Liu and Haitian Zheng and Krishna Kumar Singh and Yiran Xu and Tianfan Xue},
+      year={2026},
+      eprint={2612.47191},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.47191},
+}
 ```
 
 <a name="acknowledgements"></a>
