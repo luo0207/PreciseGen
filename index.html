@@ -53,11 +53,12 @@
       </div>
       <div class="section-nav" hidden></div>
       <div class="publication-links" role="group" aria-label="Project resources">
-        <button class="button external-link" type="button" disabled><span class="icon" aria-hidden="true"><i class="ai ai-arxiv"></i></span>arXiv</button>
+        <a class="button external-link" href="https://arxiv.org/abs/2612.47191" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true"><i class="ai ai-arxiv"></i></span>arXiv</a>
+        <a class="button external-link" href="https://huggingface.co/papers/2612.47191" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">🤗</span>HF Paper</a>
         <a class="button external-link" href="https://github.com/luo0207/PreciseGen" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true"><i class="fab fa-github"></i></span>Code</a>
         <a class="button external-link" href="https://huggingface.co/yawenluo/PreciseGen" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">🤗</span>Models</a>
         <a class="button external-link" href="https://huggingface.co/datasets/yawenluo/PreciseGen360K" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true">🤗</span>Dataset</a>
-        <button class="button external-link" type="button" disabled><span class="icon" aria-hidden="true"><i class="fas fa-quote-right"></i></span>BibTeX</button>
+        <button class="button external-link" type="button" id="bibtexLink" title="Copy BibTeX"><span class="icon" aria-hidden="true"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></button>
       </div>
       <div class="conference-badge" hidden></div>
       <div class="tldr-wrapper">
@@ -206,9 +207,17 @@
 
   <div class="content-card" id="bibtex">
     <h2 class="section-title">BibTeX</h2>
-    <div class="citation-container" hidden>
+    <div class="citation-container">
       <button class="copy-btn" id="copyCitationBtn" aria-label="Copy citation"><i class="far fa-copy"></i></button>
-      <pre><code id="bibtexCode"></code></pre>
+      <pre><code id="bibtexCode">@misc{luo2026precisegenenablingpreciseimage,
+      title={PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models},
+      author={Yawen Luo and Nanxuan Zhao and Ziwen Chen and Difan Liu and Haitian Zheng and Krishna Kumar Singh and Yiran Xu and Tianfan Xue},
+      year={2026},
+      eprint={2612.47191},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.47191},
+}</code></pre>
     </div>
   </div>
 </body>
